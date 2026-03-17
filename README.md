@@ -16,7 +16,6 @@
 stop_staying_up_late/
 ├── main.go          # 主程序代码
 ├── go.mod           # Go 模块定义
-├── doc.md           # 项目需求文档
 ├── README.md        # 使用说明（本文件）
 └── bin/             # 编译输出目录
     ├── stop_staying_up_late.exe
