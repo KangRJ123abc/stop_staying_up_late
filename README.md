@@ -31,8 +31,11 @@ stop_staying_up_late/
 # 下载依赖
 go mod tidy
 
-# 编译 Windows 可执行文件
-go build -o bin/stop_staying_up_late.exe main.go
+# 编译 Windows 可执行文件（无窗口后台运行）
+go build -ldflags "-H windowsgui" -o bin/stop_staying_up_late.exe main.go
+
+# 如果需要调试版本（带命令行窗口）
+go build -o bin/stop_staying_up_late_debug.exe main.go
 ```
 
 ### 2. 运行程序
@@ -42,18 +45,27 @@ go build -o bin/stop_staying_up_late.exe main.go
 ./bin/stop_staying_up_late.exe
 ```
 
-程序启动后会显示：
+程序启动后会在后台静默运行，**不会显示命令行窗口**。
 
-```
-====================================
-  停止熬夜助手 - stop_staying_up_late
-====================================
-提醒时间: 23:00
-关机时间: 23:30
-------------------------------------
-程序已启动，将在指定时间执行任务
-按 Ctrl+C 退出程序
-====================================
+### 3. 检查程序是否运行
+
+由于程序在后台运行，可以通过以下方式确认：
+
+- **任务管理器**：按 `Ctrl + Shift + Esc` → "详细信息" → 查找 `stop_staying_up_late.exe`
+- **任务栏**：程序运行时没有界面，只有到提醒/关机时间才会弹出窗口
+
+### 4. 停止程序
+
+如果需要停止程序：
+
+1. 打开任务管理器 (`Ctrl + Shift + Esc`)
+2. 找到 `stop_staying_up_late.exe`
+3. 右键 → "结束任务"
+
+或者使用命令行：
+
+```cmd
+taskkill /f /im stop_staying_up_late.exe
 ```
 
 ## ⚙️ 配置说明
@@ -169,11 +181,14 @@ go mod tidy
 ### 编译命令
 
 ```bash
-# Windows 64 位
-go build -o bin/stop_staying_up_late.exe main.go
+# Windows 64 位（无窗口，后台运行）
+go build -ldflags "-H windowsgui" -o bin/stop_staying_up_late.exe main.go
 
-# Windows 32 位
-GOARCH=386 go build -o bin/stop_staying_up_late_x86.exe main.go
+# Windows 32 位（无窗口）
+GOARCH=386 go build -ldflags "-H windowsgui" -o bin/stop_staying_up_late_x86.exe main.go
+
+# 调试版本（带命令行窗口，用于查看日志）
+go build -o bin/stop_staying_up_late_debug.exe main.go
 ```
 
 ### 交叉编译（Linux/Mac 编译 Windows 版本）
